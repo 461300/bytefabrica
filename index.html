@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>ByteFábrica - Sistema Corporativo</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family: Arial;
+    background:#0a192f;
+    color:white;
+    line-height:1.8;
+}
+
+header {
+    background:#020617;
+    padding:20px;
+    text-align:center;
+}
+
+nav a {
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+nav a:hover {
+    color:#3b82f6;
+}
+
+.pagina {
+    display:none;
+    padding:60px;
+}
+
+.ativa {
+    display:block;
+}
+
+.card {
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+input, textarea, select {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:5px;
+    border:none;
+}
+
+button {
+    background:#2563eb;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#1e40af;
+}
+
+</style>
+
+<script>
+
+let chamados = [];
+
+function abrirPagina(p){
+    document.querySelectorAll(".pagina").forEach(el=>el.classList.remove("ativa"));
+    document.getElementById(p).classList.add("ativa");
+}
+
+function login(){
+    abrirPagina("dashboard");
+}
+
+function abrirChamado(){
+    let titulo = document.getElementById("titulo").value;
+    let desc = document.getElementById("desc").value;
+    let prioridade = document.getElementById("prioridade").value;
+
+    chamados.push({titulo,desc,prioridade,status:"Aberto"});
+    atualizarChamados();
+
+    alert("Chamado registrado com sucesso!");
+}
+
+function atualizarChamados(){
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    chamados.forEach(c=>{
+        lista.innerHTML += `
+        <div class="card">
+        <h3>${c.titulo}</h3>
+        <p>${c.desc}</p>
+        <p><b>Prioridade:</b> ${c.prioridade}</p>
+        <p><b>Status:</b> ${c.status}</p>
+        </div>`;
+    });
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>ByteFábrica Software - Sistema Corporativo</h1>
+
+<nav>
+<a onclick="abrirPagina('home')">Início</a>
+<a onclick="abrirPagina('empresa')">Empresa</a>
+<a onclick="abrirPagina('sla')">SLA</a>
+<a onclick="abrirPagina('cliente')">Cliente</a>
+<a onclick="abrirPagina('dashboard')">Dashboard</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="pagina ativa">
+
+<h2>Apresentação Institucional</h2>
+
+<p>
+A ByteFábrica Software é uma organização especializada na gestão de serviços de Tecnologia da Informação,
+atuando com foco em infraestrutura, segurança da informação, suporte técnico e continuidade de negócios.
+</p>
+
+<p>
+Nosso modelo operacional é baseado nas melhores práticas do mercado, como ITIL e COBIT,
+garantindo padronização de processos, controle de mudanças e governança eficiente dos recursos tecnológicos.
+</p>
+
+<p>
+A empresa atua de forma estratégica, alinhando a tecnologia aos objetivos do negócio,
+reduzindo riscos operacionais e garantindo alta disponibilidade dos serviços.
+</p>
+
+<p>
+Além disso, aplicamos conceitos de melhoria contínua (CSI), garantindo evolução constante dos processos,
+redução de incidentes e aumento da eficiência operacional.
+</p>
+
+<div class="card">
+<h3>Missão</h3>
+<p>Garantir soluções tecnológicas eficientes, seguras e confiáveis.</p>
+
+<h3>Visão</h3>
+<p>Ser referência em gestão de serviços de TI e inovação tecnológica.</p>
+
+<h3>Valores</h3>
+<p>Ética, compromisso, segurança, qualidade e foco no cliente.</p>
+</div>
+
+</div>
+
+<!-- EMPRESA -->
+<div id="empresa" class="pagina">
+
+<h2>Estrutura Organizacional e Governança</h2>
+
+<p>
+A ByteFábrica Software possui uma estrutura organizacional baseada em boas práticas de governança,
+definindo claramente papéis, responsabilidades e níveis de decisão.
+</p>
+
+<p>
+A governança de TI é aplicada com base no COBIT, garantindo alinhamento estratégico,
+controle de investimentos e gestão de riscos.
+</p>
+
+<p>
+Os processos internos seguem ITIL, incluindo gestão de incidentes, problemas, mudanças e configuração,
+assegurando controle total do ambiente tecnológico.
+</p>
+
+<p>
+A empresa também atua em conformidade com a LGPD, garantindo proteção de dados,
+controle de acesso e confidencialidade das informações.
+</p>
+
+</div>
+
+<!-- SLA -->
+<div id="sla" class="pagina">
+
+<h2>Acordo de Nível de Serviço (SLA)</h2>
+
+<p>
+O SLA define os tempos de resposta e resolução dos incidentes,
+garantindo previsibilidade e qualidade no atendimento.
+</p>
+
+<div class="card">
+<p><b>Alta prioridade:</b> resposta em até 5 minutos | solução em até 30 minutos</p>
+<p><b>Média prioridade:</b> resposta em até 15 minutos | solução em até 2 horas</p>
+<p><b>Baixa prioridade:</b> resposta em até 1 hora | solução em até 24 horas</p>
+</div>
+
+<p>
+Esse modelo permite reduzir impactos no negócio e garantir continuidade operacional.
+</p>
+
+</div>
+
+<!-- CLIENTE -->
+<div id="cliente" class="pagina">
+
+<h2>Área do Cliente - Abertura de Chamado</h2>
+
+<p>
+Este módulo permite que o cliente registre incidentes ou solicitações de forma estruturada,
+seguindo as boas práticas de gestão de serviços de TI.
+</p>
+
+<form onsubmit="event.preventDefault(); abrirChamado();">
+
+<input id="titulo" placeholder="Título do problema">
+<textarea id="desc" placeholder="Descrição detalhada"></textarea>
+
+<select id="prioridade">
+<option>Alta</option>
+<option>Média</option>
+<option>Baixa</option>
+</select>
+
+<br><br>
+<button type="submit">Registrar Chamado</button>
+
+</form>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="pagina">
+
+<h2>Painel de Chamados</h2>
+
+<p>
+Este painel apresenta os chamados registrados, permitindo acompanhamento e controle dos incidentes.
+</p>
+
+<div id="lista"></div>
+
+</div>
+
+</body>
+</html>
